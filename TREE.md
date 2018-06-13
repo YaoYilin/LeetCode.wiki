@@ -2,7 +2,12 @@
 ### [226. 翻转二叉树](https://leetcode-cn.com/problems/invert-binary-tree/description/)
 
 > 	翻转一棵二叉树。
-	示例：
+
+> 
+> 
+> 
+**示例：**
+
 	输入：
 	     4
 	   /   \
@@ -16,7 +21,7 @@
 	 / \   / \
 	9   6 3   1
 
-
+> 
 	public TreeNode InvertTree(TreeNode root)
 	{
 	    if(root == null)
