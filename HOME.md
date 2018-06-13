@@ -1,5 +1,5 @@
 ## **WELCOME TO THE LEETCODE WIKI !**
-* ### **ONLY GOOD QUESTIONS ARE RECOMMENDED HERE.**
+* ### **RECOMMENDED QUESTIONS.**
 
 * * [BIT OPERATION](https://github.com/YaoYilin/LeetCode/wiki/BIT-OPERATION)
 * * [LINKED LIST](https://github.com/YaoYilin/LeetCode/wiki/LINKED-LIST)
