@@ -67,7 +67,9 @@
 
   `n - 1`实际上是在将从低位到高位最后面的一个1的那一位到最低位取反，即`101100 - 1 = 101011`。减1操作之后再与上自己，这样就把最后是1的位以及其后面的所有位置为0。当`n = 0`的时候，说明全部遍历完为1的位。
 
-###[231. 2的幂](https://leetcode-cn.com/problems/power-of-two/description/)
+
+
+### [231. 2的幂](https://leetcode-cn.com/problems/power-of-two/description/)
 
 
 
