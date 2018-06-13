@@ -51,7 +51,7 @@
 
 > 
 
-	public static int HammingWeight(uint n)
+	public int HammingWeight(uint n)
 	{
 	    int c = 0;
 	    while(n > 0)
