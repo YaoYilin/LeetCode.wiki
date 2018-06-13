@@ -9,4 +9,4 @@
 
 ---
 
-* * * * * * * * * * ![Hi~](https://avatars3.githubusercontent.com/u/12636045?s=460&v=4)
+* * * * * * ![Hi~](https://avatars3.githubusercontent.com/u/12636045?s=460&v=4)
