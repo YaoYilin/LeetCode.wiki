@@ -79,3 +79,5 @@
             odd.next = evenHead;
             return head;
         }
+
+奇数位链表odd，偶数位链表为even。偶数位的起始是head.next。遍历链表，`node.next = node.next.next`，就是将当前`n`位的next指向了`n+2`位，n为奇数则剔除了偶数位，n为偶数则剔除了奇数位；然后`node = node.next`就是重新指向开始节点，继续“剔除”。
