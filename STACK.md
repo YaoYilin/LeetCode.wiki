@@ -1,6 +1,67 @@
 
 ## 栈 ##
 
+### [20. 有效的括号](https://leetcode-cn.com/problems/valid-parentheses/description/) ###
+> 给定一个只包括 '('，')'，'{'，'}'，'['，']' 的字符串，判断字符串是否有效。
+> 有效字符串需满足：
+> 
+> 左括号必须用相同类型的右括号闭合。
+> 
+> 左括号必须以正确的顺序闭合。
+> 
+> 注意空字符串可被认为是有效字符串。
+
+**示例 1:**
+
+    输入: "()"
+    输出: true
+
+**示例 2:**
+
+    输入: "()[]{}"
+    输出: true
+
+**示例 3:**
+
+    输入: "(]"
+    输出: false
+
+**示例 4:**
+
+    输入: "([)]"
+    输出: false
+
+**示例 5:**
+
+    输入: "{[]}"
+    输出: true
+
+> 
+
+        public bool IsValid(string s)
+        {
+            Stack<char> stack = new Stack<char>();
+
+            for(int i = 0; i < s.Length; i++)
+            {
+                char c = s[i];
+                if(c == '(')
+                    stack.Push(')');
+                else if(c == '{')
+                    stack.Push('}');
+                else if(c == '[')
+                    stack.Push(']');
+                else if(stack.Count == 0 || stack.Pop() != c)
+                    return false;
+            }
+
+            return stack.Count == 0;
+        }
+
+ 
+
+  这个题巧妙的应用了Stack的特性，即后进先出。最初的想法就是发现了左括号，将其压栈，发现又括号的时候，对比此右括号与栈顶的左括号是否匹配，这样会多余一次if判断，因此不如当我们发现了左括号的时候，向堆栈压入对应的右括号，这样当发现有括号的时候，只要与栈顶的内容相同即是匹配的字符串，否则不匹配。
+
 ### [227. 基本计算器II](https://leetcode-cn.com/problems/basic-calculator-ii/description/) ###
 
 > 实现一个基本的计算器来计算一个简单的字符串表达式的值。
