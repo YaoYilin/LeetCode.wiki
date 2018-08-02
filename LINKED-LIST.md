@@ -83,3 +83,43 @@
         }
 
 奇数位链表odd，偶数位链表为even。偶数位的起始是head.next。遍历链表，`node.next = node.next.next`，就是将当前`n`位的next指向了`n+2`位，n为奇数则剔除了偶数位，n为偶数则剔除了奇数位；然后`node = node.next`就是重新指向开始节点，继续“剔除”。
+
+### [876. 链表的中间结点](https://leetcode-cn.com/problems/middle-of-the-linked-list/description/)
+> 给定一个带有头结点 head 的非空单链表，返回链表的中间结点。
+> 
+> 如果有两个中间结点，则返回第二个中间结点。
+
+**示例 1：**
+
+    输入：[1,2,3,4,5]
+    输出：此列表中的结点 3 (序列化形式：[3,4,5])
+    返回的结点值为 3 。 (测评系统对该结点序列化表述是 [3,4,5])。
+    注意，我们返回了一个 ListNode 类型的对象 ans，这样：
+    ans.val = 3, ans.next.val = 4, ans.next.next.val = 5, 以及 ans.next.next.next = NULL.
+**示例 2：**
+
+    输入：[1,2,3,4,5,6]
+    输出：此列表中的结点 4 (序列化形式：[4,5,6])
+    由于该列表有两个中间结点，值分别为 3 和 4，我们返回第二个结点。    
+ 
+
+**提示：**
+
+    给定链表的结点数介于 1 和 100 之间。           
+> 
+
+        public ListNode MiddleNode(ListNode head)
+        {
+            var slower = head;
+            var faster = head;
+
+            while(faster != null && faster.next != null)
+            {
+                faster = faster.next.next;
+                slower = slower.next;
+            }
+
+            return slower;
+        }
+
+两个指针指向`head`节点，一个一次走一个节点，一个一次走两个节点，当快的节点达到终点的时候，那么慢的节点正好走到中间。
