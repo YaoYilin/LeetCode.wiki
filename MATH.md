@@ -20,13 +20,14 @@
 
 	说明: 你算法的时间复杂度应为 O(log n) 。
 >     
-
-	public int TrailingZeroes(int n)
-	{
-	    if(n < 5)
-	        return 0;
-	    return n / 5 + TrailingZeroes(n / 5);
-	}
+``` C#
+public int TrailingZeroes(int n)
+{
+    if(n < 5)
+        return 0;
+    return n / 5 + TrailingZeroes(n / 5);
+}
+```
   当 `0 < n < 5`的时候， `f(n!) = 0`。当`n >= 5`的时候`f(n!) = k + f(k)`，其中`k = n / 5`。
   其实这道题的实质就是在找有1~n中多少个5的因子（比如10 = 2 * 5， 10中也包含1个5）。
 
@@ -58,11 +59,12 @@
 	你能不使用循环或者递归来完成本题吗？
 
 > 
-
-	public bool IsPowerOfThree(int n)
-	{
-	    return (n > 0 && 1162261467 % n == 0);
-	}
+``` C#
+public bool IsPowerOfThree(int n)
+{
+    return (n > 0 && 1162261467 % n == 0);
+}
+```
   1162261467是int类型中3的幂的最大的。
 
 
