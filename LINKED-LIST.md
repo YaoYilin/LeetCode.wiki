@@ -107,19 +107,19 @@ public ListNode OddEvenList(ListNode head)
 
     给定链表的结点数介于 1 和 100 之间。           
 > 
+```cs
+public ListNode MiddleNode(ListNode head)
+{
+      var slower = head;
+      var faster = head;
 
-        public ListNode MiddleNode(ListNode head)
-        {
-            var slower = head;
-            var faster = head;
+      while(faster != null && faster.next != null)
+      {
+           faster = faster.next.next;
+           slower = slower.next;
+      }
 
-            while(faster != null && faster.next != null)
-            {
-                faster = faster.next.next;
-                slower = slower.next;
-            }
-
-            return slower;
-        }
-
+      return slower;
+}
+```
 两个指针指向`head`节点，一个一次走一个节点，一个一次走两个节点，当快的节点达到终点的时候，那么慢的节点正好走到中间。
