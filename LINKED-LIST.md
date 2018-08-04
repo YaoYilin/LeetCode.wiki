@@ -63,25 +63,25 @@ public ListNode GetIntersectionNode(ListNode headA, ListNode headB)
 
 应当保持奇数节点和偶数节点的相对顺序。
 链表的第一个节点视为奇数节点，第二个节点视为偶数节点，以此类推。
-
-        public ListNode OddEvenList(ListNode head)
-        {
-            if(head == null)
-                return null;
-            ListNode odd = head;
-            ListNode even = head.next;
-            ListNode evenHead = even;
-            while(even != null && even.next != null)
-            {
-                odd.next = odd.next.next;
-                even.next = even.next.next;
-                odd = odd.next;
-                even = even.next;
-            }
-            odd.next = evenHead;
-            return head;
-        }
-
+```cs
+public ListNode OddEvenList(ListNode head)
+{
+      if(head == null)
+          return null;
+      ListNode odd = head;
+      ListNode even = head.next;
+      ListNode evenHead = even;
+      while(even != null && even.next != null)
+      {
+          odd.next = odd.next.next;
+          even.next = even.next.next;
+          odd = odd.next;
+          even = even.next;
+      }
+      odd.next = evenHead;
+      return head;
+}
+```
 奇数位链表odd，偶数位链表为even。偶数位的起始是head.next。遍历链表，`node.next = node.next.next`，就是将当前`n`位的next指向了`n+2`位，n为奇数则剔除了偶数位，n为偶数则剔除了奇数位；然后`node = node.next`就是重新指向开始节点，继续“剔除”。
 
 ### [876. 链表的中间结点](https://leetcode-cn.com/problems/middle-of-the-linked-list/description/)
